@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google" content="notranslate">
-  <meta name="description" content="David Bedolla architects and tests robotics control systems for mobile manipulators and rehabilitation robots, with work in trajectory planning, ROS 2, LabVIEW Real-Time and embedded HIL.">
+  <meta name="description" content="David Bedolla develops and tests motion controllers for mobile manipulators and rehabilitation robots. On an AgileX/Kinova Gen3 system, he tested fixed-target tracking as the base turned.">
   <meta name="author" content="David Bedolla">
   <meta property="og:title" content="David Bedolla, PhD | Robotics Controls &amp; Mobile Manipulation">
-  <meta property="og:description" content="David Bedolla architects and tests robotics control systems for mobile manipulators and rehabilitation robots, with work in trajectory planning, ROS 2, LabVIEW Real-Time and embedded HIL.">
+  <meta property="og:description" content="David Bedolla develops and tests motion controllers for mobile manipulators and rehabilitation robots. On an AgileX/Kinova Gen3 system, he tested fixed-target tracking as the base turned.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bedolladavidphd.github.io/">
   <meta property="og:image" content="https://bedolladavidphd.github.io/public/og.png">
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="David Bedolla, PhD - Robotics Controls">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="David Bedolla, PhD | Robotics Controls &amp; Mobile Manipulation">
-  <meta name="twitter:description" content="David Bedolla architects and tests robotics control systems for mobile manipulators and rehabilitation robots, with work in trajectory planning, ROS 2, LabVIEW Real-Time and embedded HIL.">
+  <meta name="twitter:description" content="David Bedolla develops and tests motion controllers for mobile manipulators and rehabilitation robots. On an AgileX/Kinova Gen3 system, he tested fixed-target tracking as the base turned.">
   <meta name="twitter:image" content="https://bedolladavidphd.github.io/public/og.png">
   <link rel="canonical" href="https://bedolladavidphd.github.io/">
   <meta name="theme-color" content="#0b1220">
@@ -36,7 +36,7 @@
     }
   </script>
   <link rel="stylesheet" href="assets/css/styles.css?v=20261110-profile">
-  <script defer src="assets/js/i18n.js?v=20261110-architecture"></script>
+  <script defer src="assets/js/i18n.js?v=20261206-profile"></script>
   <script defer src="assets/js/main.js?v=20260812-tsf85-1"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
           <a href="simulator/">Simulator</a>
           <a href="#contact">Contact</a>
         </div>
-        <a class="nav-cta" href="documents/David_Bedolla_CV.pdf?v=20261110-architecture" target="_blank" rel="noopener">
+        <a class="nav-cta" href="documents/David_Bedolla_CV.pdf?v=20261206-profile" target="_blank" rel="noopener">
           <span>CV PDF</span><span class="nav-cta-arrow" aria-hidden="true">↗</span>
         </a>
       </nav>
@@ -92,11 +92,11 @@
           <h1 class="hero-name notranslate" translate="no">David Bedolla, <span>PhD</span></h1>
           <p class="hero-role">Motion Control, Trajectory Planning &amp; Mobile Manipulation</p>
           <p class="hero-summary">
-            I architect motion-control systems and test them on physical robots, from a mobile manipulator that tracks a target as its base turns to wearable robots that follow rehabilitation trajectories.
+            I develop and test motion controllers for mobile manipulators and rehabilitation robots. On an AgileX/Kinova Gen3 system, I tested whether the arm could track a fixed target as the base turned.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#projects">Explore my work</a>
-            <a class="button secondary" href="documents/David_Bedolla_CV.pdf?v=20261110-architecture" target="_blank" rel="noopener">Download CV</a>
+            <a class="button secondary" href="documents/David_Bedolla_CV.pdf?v=20261206-profile" target="_blank" rel="noopener">Download CV</a>
           </div>
           <div class="social-row" aria-label="Professional links">
             <a href="https://github.com/BedollaDavidPhD" target="_blank" rel="noopener">GitHub</a>
@@ -187,7 +187,7 @@
               <p class="project-summary">One joystick controls the base and arm. In world-frame mode, the arm compensates as the base turns.</p>
               <dl class="project-facts">
                 <div><dt>Technical problem</dt><dd>Maintain a world-frame end-effector pose while the mobile base moves.</dd></div>
-                <div><dt>My contribution</dt><dd>Architected the joystick control workflow and odometry-based target conversion, integrated the ROS 2 system, and resolved a conflict between competing arm command publishers.</dd></div>
+                <div><dt>My contribution</dt><dd>I used base odometry to transform a fixed target from world coordinates into the moving arm frame. I tested world-frame tracking on the AgileX/Kinova Gen3 while rotating the base.</dd></div>
                 <div><dt>Hardware</dt><dd>Physical AgileX base with a Kinova Gen3 arm.</dd></div>
                 <div><dt>Stack</dt><dd>ROS 2, C++, and Pinocchio.</dd></div>
                 <div><dt>Validation</dt><dd>Observed target compensation during base rotation and residual offset after extended motion. The launch example sets three ROS 2 publishers to 400 Hz and the base-command publisher to 120 Hz.</dd></div>
@@ -294,10 +294,10 @@
               <p class="project-summary">A C++/Qt desktop tool plans and previews joint and Cartesian trajectories for a Kinova Gen3 model.</p>
               <dl class="project-facts">
                 <div><dt>Technical problem</dt><dd>Generate joint trajectories from Cartesian waypoints and show where the inverse kinematics fails to converge.</dd></div>
-                <div><dt>My contribution</dt><dd>Architected the URDF-driven planning workflow with separate path and timing stages. A run that showed 100% progress with failed samples led me to require separate convergence counts and warnings.</dd></div>
+                <div><dt>My contribution</dt><dd>I found that the planner could reach 100% progress even when inverse kinematics failed at some samples. I designed the fix so the planner reports convergence separately from progress and warns when a path is incomplete.</dd></div>
                 <div><dt>Simulation</dt><dd>Kinova Gen3 robot model in a desktop environment.</dd></div>
                 <div><dt>Stack</dt><dd>C++, Qt, URDF, OpenGL, and Ruckig.</dd></div>
-                <div><dt>Validation</dt><dd>In a logged desktop run, all 5,001 samples converged for a five-second path sampled offline at a requested 1 kHz. Trajectory generation took 84.93 ms.</dd></div>
+                <div><dt>Validation</dt><dd>In a separate logged desktop run on the Kinova Gen3 model, all 5,001 samples converged for a five-second path sampled offline at a requested 1 kHz. Trajectory generation took 84.93 ms.</dd></div>
               </dl>
             </div>
           </article>
